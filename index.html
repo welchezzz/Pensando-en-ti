@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Te extrañooo</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+      color: white;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      padding: 40px 20px;
+      animation: fadeIn 2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25em;
+      max-width: 650px;
+      margin: 15px auto;
+      line-height: 1.8;
+    }
+
+    .heart {
+      font-size: 50px;
+      animation: latido 1s infinite;
+      margin: 20px 0;
+    }
+
+    img {
+      width: 250px;
+      height: auto;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.4s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 15px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      background-color: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff1e4d;
+      transform: scale(1.05);
+    }
+
+    .mensaje {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.3em;
+      animation: fadeIn 1s ease;
+    }
+
+    /* Corazones cayendo */
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart-fall {
+      position: absolute;
+      top: -10px;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <h1>Te extraño demasiado mi amor 🥺🥺🥺</h1>
+    <div class="heart">❤️</div>
+
+    <img src="polaroid_vintage.png" alt="Nuestra foto juntos">
+
+    <p>
+      Desde que empezamos a hablar, me duele cada día que paso sin estar a tu lado.
+      Cada momento contigo vive en mi mente, haciéndome feliz y sacándome una sonrisa sin mi permiso.
+      No sé cómo será el futuro, pero lo único que me importa es que sea junto a ti, hermosa.
+      Eres mi lugar favorito y mi persona favorita.
+    </p>
+
+    <p>
+      Cuando te vuelva a ver te voy a llenar de besos esos labios y esos cachetitos tan lindos que tenes 😝.
+
+    </p>
+
+    <button onclick="mostrarMensaje()">Toca aca 💌</button>
+
+    <div class="mensaje" id="mensaje">
+      Te amo muchísimo, Audrey💘
+    </div>
+  </div>
+
+  <script>
+    function mostrarMensaje() {
+      document.getElementById('mensaje').style.display = 'block';
+    }
+
+    // Generar corazones cayendo
+    const heartsContainer = document.getElementById('hearts');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart-fall');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+      heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
+
